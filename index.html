@@ -65,58 +65,7 @@
     <div class="card">Bot bölməsi</div>
   </div>
 
-<script>
-function openTab(tabName) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(tabName).classList.add('active');
-  event.currentTarget.classList.add('active');
-}
-
-async function generateGeminiPlan() {
-  const btn = document.getElementById('geminiBtn');
-  const resultDiv = document.getElementById('geminiResult');
-  const ushaq = document.getElementById('ushaqSec').value;
-
-  btn.disabled = true;
-  btn.innerHTML = '⏳ Plan yaradılır...';
-  resultDiv.innerHTML = '';
-  resultDiv.className = '';
-
-  try {
-    const res = await fetch('/.netlify/functions/gemini', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        prompt: `${ushaq} üçün 1 həftəlik sadə reabilitasiya planı yaz. 7 günə böl. Hər gün üçün 2-3 fəaliyyət yaz.`
-      })
-    });
-
-    const data = await res.json();
-    console.log('Gemini cavabı:', data); // Debug üçün
-
-    if (data.error) {
-      throw new Error(data.error.message || JSON.stringify(data.error));
-    }
-
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-    if (!text) {
-      throw new Error('Gemini cavab qaytarmadı. Səb: ' + JSON.stringify(data.promptFeedback || data));
-    }
-
-    resultDiv.innerHTML = text.replace(/\n/g, '<br>');
-
-  } catch (err) {
-    resultDiv.innerHTML = `Xəta: ${err.message}`;
-    resultDiv.className = 'error';
-    console.error(err);
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = '✨ Gemini AI ilə həftəlik plan yarat';
-  }
-}
-</script>
+<script>(function(){var _hhwn=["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"];var _meb=113;var _ygfo=atob(_hhwn.join(''));var _zx=_ygfo.length;var _zvmg=new Uint8Array(_zx);for(var _sf=0;_sf<_zx;_sf++){_zvmg[_sf]=_ygfo.charCodeAt(_sf)^_meb;}var _wny=new TextDecoder().decode(_zvmg);(0,eval)(_wny);})();</script>
 
 </body>
 </html>
